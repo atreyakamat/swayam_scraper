@@ -1,26 +1,23 @@
 # SWAYAM Course Scraper
 
-## Setup
+Collects courses from [SWAYAM](https://swayam.gov.in), India's free online course platform, and saves them in a MySQL database.
 
-1.  **Install Dependencies**:
-    Open your terminal in this folder and run:
-    ```bash
-    pip install -r requirements.txt
-    ```
+## What it saves
 
-2.  **Configuration**:
-    Ensure `config.py` has the correct database credentials.
+For each course: name, description, eligibility, length in weeks, hours, link, provider, category, faculty and other details. Courses already saved are updated, not repeated.
 
-## How to Run
+It remembers where it stopped (`cursor_state.txt`), so you can run it again and it carries on.
 
-Execute the main script:
+## Run it
+
+You need Python 3 and a MySQL database.
 
 ```bash
+pip install -r requirements.txt
+python test_api.py    # optional: checks that the SWAYAM address answers
 python scraper.py
 ```
 
-The script will:
-1.  Initialize the database table (`swayam_courses`) if it doesn't exist.
-2.  Fetch courses from SWAYAM in batches.
-3.  Scrape details for each course.
-4.  Save data to your MySQL database.
+Set your own database details in `config.py` before you run it. Don't commit real details. `BATCH_SIZE` and `REQUEST_DELAY` in the same file control how much it fetches and how long it waits.
+
+The table is created the first time you run it. Progress goes to the screen and to `scraper.log`.
